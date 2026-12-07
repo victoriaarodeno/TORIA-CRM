@@ -30,6 +30,7 @@ export default function SegmentsPage() {
   const [count, setCount] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
@@ -144,7 +145,13 @@ export default function SegmentsPage() {
   }, [criteria]);
 
   async function saveSegment() {
-    if (!name.trim() || loading || count === null) return;
+    if (
+      !name.trim() ||
+      loading ||
+      count === null ||
+      saving ||
+      exporting
+    ) return;
 
     setSaving(true);
     setMessage("");
@@ -174,18 +181,107 @@ export default function SegmentsPage() {
     }
   }
 
+  async function exportSegment() {
+    if (
+      loading ||
+      count === null ||
+      exporting ||
+      saving
+    ) return;
+
+    setExporting(true);
+    setError("");
+    setMessage("");
+
+    try {
+      const response = await fetch(
+        "/api/segments/export",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(criteria),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Unable to export audience");
+      }
+
+      const countHeader = response.headers.get(
+        "X-Audience-Count"
+      );
+
+      if (countHeader === null) {
+        throw new Error("Missing audience count");
+      }
+
+      const exportedCount = Number(countHeader);
+
+      if (
+        !Number.isInteger(exportedCount) ||
+        exportedCount < 0
+      ) {
+        throw new Error("Invalid audience count");
+      }
+
+      if (exportedCount !== count) {
+        setLoading(true);
+        setCount(null);
+        setCriteria((previous) => ({ ...previous }));
+
+        setMessage(
+          "Audience changed. Please export again after recalculation."
+        );
+
+        return;
+      }
+
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download =
+        `toria-${criteria.segment}-${criteria.channel}.csv`;
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(
+        () => URL.revokeObjectURL(url),
+        1000
+      );
+
+      setMessage(
+        `CSV download started. ${exportedCount} contacts.`
+      );
+    } catch {
+      setError("Unable to export audience.");
+    } finally {
+      setExporting(false);
+    }
+  }
+
   function openSegment(segment: SavedSegment) {
     setName(segment.segment_name);
     setLoading(true);
     setCount(null);
     setCriteria({ ...segment.criteria });
-    setMessage("Saved segment opened. Audience recalculated.");
+    setMessage(
+      "Saved segment opened. Recalculating audience."
+    );
 
     window.scrollTo({
       top: 0,
       behavior: "smooth",
     });
   }
+
+  const busy = saving || exporting;
 
   return (
     <div className="mx-auto max-w-7xl">
@@ -225,8 +321,9 @@ export default function SegmentsPage() {
           <button
             key={segment.key}
             type="button"
+            disabled={busy}
             onClick={() => selectSegment(segment.key)}
-            className={`rounded-xl border p-6 text-left ${
+            className={`rounded-xl border p-6 text-left disabled:opacity-60 ${
               criteria.segment === segment.key
                 ? "border-[#A18B73] bg-[#F1EBE2]"
                 : "border-[#E5DCD0] bg-white"
@@ -257,9 +354,13 @@ export default function SegmentsPage() {
             Combine conditions to define your audience.
           </p>
 
-          <div className="space-y-6">
+          <fieldset
+            disabled={busy}
+            className="space-y-6 disabled:opacity-70"
+          >
             <label className="block text-sm">
               Segment name
+
               <input
                 className={inputStyle}
                 maxLength={100}
@@ -283,8 +384,13 @@ export default function SegmentsPage() {
                   )
                 }
               >
-                <option value="email">Email</option>
-                <option value="whatsapp">WhatsApp</option>
+                <option value="email">
+                  Email
+                </option>
+
+                <option value="whatsapp">
+                  WhatsApp
+                </option>
               </select>
             </label>
 
@@ -323,7 +429,10 @@ export default function SegmentsPage() {
                     onChange={(event) =>
                       update(
                         "minSpend",
-                        Math.max(0, Number(event.target.value))
+                        Math.max(
+                          0,
+                          Number(event.target.value)
+                        )
                       )
                     }
                   />
@@ -351,13 +460,18 @@ export default function SegmentsPage() {
                   update("source", event.target.value)
                 }
               >
-                <option value="all">All sources</option>
+                <option value="all">
+                  All sources
+                </option>
+
                 <option value="source_online_orders">
                   Online store
                 </option>
+
                 <option value="source_popup_sales">
                   Pop-up store
                 </option>
+
                 <option value="source_social_leads">
                   Social media
                 </option>
@@ -376,7 +490,7 @@ export default function SegmentsPage() {
                 This protection cannot be disabled.
               </p>
             </div>
-          </div>
+          </fieldset>
         </section>
 
         <section className="space-y-5">
@@ -405,13 +519,19 @@ export default function SegmentsPage() {
           </div>
 
           {error && (
-            <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-700">
+            <p
+              role="alert"
+              className="rounded-lg bg-red-50 p-4 text-sm text-red-700"
+            >
               {error}
             </p>
           )}
 
           {message && (
-            <p role="status" className="rounded-lg bg-[#E3EDE3] p-4 text-sm text-[#35643A]">
+            <p
+              role="status"
+              className="rounded-lg bg-[#E3EDE3] p-4 text-sm text-[#35643A]"
+            >
               {message}
             </p>
           )}
@@ -420,7 +540,7 @@ export default function SegmentsPage() {
             type="button"
             onClick={saveSegment}
             disabled={
-              saving ||
+              busy ||
               loading ||
               count === null ||
               !name.trim()
@@ -431,15 +551,22 @@ export default function SegmentsPage() {
           </button>
 
           <button
-            disabled
-            className="w-full cursor-not-allowed rounded-lg border border-[#A18B73] px-5 py-4 text-sm opacity-60"
+            type="button"
+            onClick={exportSegment}
+            disabled={
+              busy ||
+              loading ||
+              count === null
+            }
+            className="w-full rounded-lg border border-[#A18B73] px-5 py-4 text-sm hover:bg-[#F1EBE2] disabled:opacity-50"
           >
-            Export CSV
+            {exporting ? "Exporting..." : "Export CSV"}
           </button>
 
-          <p className="text-xs text-[#89735E]">
+          <p className="text-xs leading-relaxed text-[#89735E]">
             Segment definitions are stored in Supabase.
-            CSV export will be enabled next.
+            CSV exports include only eligible contacts
+            with valid marketing consent.
           </p>
         </section>
       </div>
@@ -480,8 +607,11 @@ export default function SegmentsPage() {
                   {segment.description}
                 </p>
 
-                <p className="mt-2 text-xs capitalize text-[#695646]">
-                  Channel: {segment.target_channel}
+                <p className="mt-2 text-xs text-[#695646]">
+                  Channel:{" "}
+                  {segment.target_channel === "whatsapp"
+                    ? "WhatsApp"
+                    : "Email"}
                   {" · "}
                   {segment.criteria.segment === "reactivation"
                     ? `${segment.criteria.inactiveMonths} months inactive`
@@ -491,8 +621,9 @@ export default function SegmentsPage() {
 
               <button
                 type="button"
+                disabled={busy}
                 onClick={() => openSegment(segment)}
-                className="rounded-lg bg-[#F1EBE2] px-5 py-3 text-sm"
+                className="rounded-lg bg-[#F1EBE2] px-5 py-3 text-sm disabled:opacity-50"
               >
                 Open →
               </button>
