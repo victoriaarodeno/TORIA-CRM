@@ -1,0 +1,121 @@
+enquiry_id,full_name,phone,city,platform,product_interest,budget_eur,enquiry_date,consent_whatsapp,consent_date
+SOC0001,MARIA LOPEZ,+447700900001,Barcelona,WhatsApp,Boho Shoulder Bag,50,09/09/2024,true,09/09/2024
+SOC0002,LUCIA LOPEZ,+447700900002,Valencia,Instagram,Summer Tote Bag,65,30/03/2025,true,30/03/2025
+SOC0003,SOFIA LOPEZ,+447700900003,Sevilla,WhatsApp,Summer Tote Bag,65,02/03/2026,,
+SOC0004,ELENA LOPEZ,+447700900004,Bilbao,WhatsApp,Everyday Crochet Bag,120,03/01/2026,false,03/01/2026
+SOC0005,PAULA LOPEZ,+447700900005,Málaga,WhatsApp,Summer Tote Bag,65,03/11/2026,true,03/11/2026
+SOC0006,ANA LOPEZ,+447700900006,Madrid,WhatsApp,Premium Crochet Bag,80,07/12/2025,true,07/12/2025
+SOC0007,CLARA LOPEZ,+447700900007,Barcelona,Instagram,Premium Crochet Bag,50,02/09/2024,true,02/09/2024
+SOC0008,JULIA LOPEZ,+447700900008,Valencia,Instagram,Everyday Crochet Bag,65,11/07/2025,false,11/07/2025
+SOC0009,INES LOPEZ,+447700900009,Sevilla,WhatsApp,Boho Shoulder Bag,65,03/06/2025,,
+SOC0010,ALBA LOPEZ,+447700900010,Bilbao,WhatsApp,Premium Crochet Bag,120,14/06/2025,true,14/06/2025
+SOC0011,CARMEN LOPEZ,+447700900011,Málaga,WhatsApp,Everyday Crochet Bag,50,22/04/2024,true,22/04/2024
+SOC0012,LAURA LOPEZ,+447700900012,Madrid,WhatsApp,Boho Shoulder Bag,65,05/04/2026,false,05/04/2026
+SOC0013,MARTA LOPEZ,+447700900013,Barcelona,WhatsApp,Premium Crochet Bag,50,03/03/2026,true,03/03/2026
+SOC0014,NURIA LOPEZ,+447700900014,Valencia,WhatsApp,Boho Shoulder Bag,100,02/08/2024,false,02/08/2024
+SOC0015,EVA LOPEZ,+447700900015,Sevilla,WhatsApp,Everyday Crochet Bag,100,21/12/2023,true,21/12/2023
+SOC0016,SARA LOPEZ,+447700900016,Bilbao,Instagram,Summer Tote Bag,100,28/07/2026,true,28/07/2026
+SOC0017,LOLA LOPEZ,+447700900017,Málaga,WhatsApp,Premium Crochet Bag,40,29/01/2025,true,29/01/2025
+SOC0018,IRENE LOPEZ,+447700900018,Madrid,WhatsApp,Everyday Crochet Bag,40,29/05/2026,,
+SOC0019,ALICIA LOPEZ,+447700900019,Barcelona,Instagram,Boho Shoulder Bag,100,10/05/2024,,
+SOC0020,TERESA LOPEZ,+447700900020,Valencia,WhatsApp,Boho Shoulder Bag,65,18/10/2026,false,18/10/2026
+SOC0021,MARTA MARTIN,+447700900061,Barcelona,Instagram,Mini Crochet Bag,80,05/07/2026,true,05/07/2026
+SOC0022,NURIA MARTIN,+447700900062,Valencia,Instagram,Summer Tote Bag,80,31/07/2026,true,31/07/2026
+SOC0023,EVA MARTIN,+447700900063,Sevilla,Instagram,Mini Crochet Bag,120,28/11/2025,,
+SOC0024,SARA MARTIN,+447700900064,Bilbao,WhatsApp,Boho Shoulder Bag,80,27/05/2024,,
+SOC0025,LOLA MARTIN,+447700900065,Málaga,Instagram,Mini Crochet Bag,50,19/12/2024,true,19/12/2024
+SOC0026,IRENE MARTIN,+447700900066,Madrid,Instagram,Premium Crochet Bag,40,01/09/2025,true,01/09/2025
+SOC0027,ALICIA MARTIN,+447700900067,Barcelona,WhatsApp,Summer Tote Bag,50,08/12/2023,,
+SOC0028,TERESA MARTIN,+447700900068,Valencia,WhatsApp,Everyday Crochet Bag,50,18/01/2026,false,18/01/2026
+SOC0029,ROCIO MARTIN,+447700900069,Sevilla,Instagram,Mini Crochet Bag,50,30/10/2026,,
+SOC0030,NATALIA MARTIN,+447700900070,Bilbao,Instagram,Mini Crochet Bag,50,31/05/2024,true,31/05/2024
+SOC0031,VERA MARTIN,+447700900071,Málaga,Instagram,Mini Crochet Bag,40,09/08/2025,,
+SOC0032,OLIVIA MARTIN,+447700900072,Madrid,WhatsApp,Everyday Crochet Bag,100,09/08/2025,false,09/08/2025
+SOC0033,MARIA PEREZ,+447700900073,Barcelona,WhatsApp,Premium Crochet Bag,50,03/08/2025,false,03/08/2025
+SOC0034,LUCIA PEREZ,+447700900074,Valencia,WhatsApp,Premium Crochet Bag,40,26/03/2025,,
+SOC0035,SOFIA PEREZ,+447700900075,Sevilla,WhatsApp,Premium Crochet Bag,40,10/07/2024,true,10/07/2024
+SOC0036,ELENA PEREZ,+447700900076,Bilbao,WhatsApp,Summer Tote Bag,120,23/12/2023,,
+SOC0037,PAULA PEREZ,+447700900077,Málaga,WhatsApp,Boho Shoulder Bag,50,27/03/2025,true,27/03/2025
+SOC0038,ANA PEREZ,+447700900078,Madrid,WhatsApp,Premium Crochet Bag,120,27/08/2025,true,27/08/2025
+SOC0039,CLARA PEREZ,+447700900079,Barcelona,WhatsApp,Everyday Crochet Bag,100,08/08/2024,true,08/08/2024
+SOC0040,JULIA PEREZ,+447700900080,Valencia,WhatsApp,Premium Crochet Bag,50,22/07/2025,,
+SOC0041,INES PEREZ,+447700900081,Sevilla,WhatsApp,Summer Tote Bag,40,24/05/2024,true,24/05/2024
+SOC0042,ALBA PEREZ,+447700900082,Bilbao,WhatsApp,Premium Crochet Bag,80,18/08/2026,true,18/08/2026
+SOC0043,CARMEN PEREZ,+447700900083,Málaga,Instagram,Premium Crochet Bag,100,05/07/2026,true,05/07/2026
+SOC0044,LAURA PEREZ,+447700900084,Madrid,WhatsApp,Premium Crochet Bag,65,30/09/2025,,
+SOC0045,MARTA PEREZ,+447700900085,Barcelona,WhatsApp,Mini Crochet Bag,50,05/04/2026,true,05/04/2026
+SOC0046,NURIA PEREZ,+447700900086,Valencia,Instagram,Premium Crochet Bag,100,10/09/2024,true,10/09/2024
+SOC0047,EVA PEREZ,+447700900087,Sevilla,WhatsApp,Summer Tote Bag,65,21/04/2024,,
+SOC0048,SARA PEREZ,+447700900088,Bilbao,Instagram,Summer Tote Bag,120,21/04/2024,,
+SOC0049,LOLA PEREZ,+447700900089,Málaga,WhatsApp,Boho Shoulder Bag,80,02/11/2024,true,02/11/2024
+SOC0050,IRENE PEREZ,+447700900090,Madrid,Instagram,Mini Crochet Bag,65,06/02/2026,true,06/02/2026
+SOC0051,Julia Serrano,+44 7700 900464,Valencia,Instagram,Premium Crochet Bag,50,06/04/2025,,
+SOC0052,Inés Serrano,+44 7700 900465,Sevilla,WhatsApp,Summer Tote Bag,100,16/07/2025,,
+SOC0053,Alba Serrano,+44 7700 900466,Bilbao,WhatsApp,Summer Tote Bag,50,02/03/2024,,
+SOC0054,Carmen Serrano,+44 7700 900467,Málaga,Instagram,Summer Tote Bag,100,06/03/2024,true,06/03/2024
+SOC0055,Laura Serrano,+44 7700 900468,Madrid,Instagram,Mini Crochet Bag,40,02/07/2026,true,02/07/2026
+SOC0056,Marta Serrano,+44 7700 900469,Barcelona,Instagram,Boho Shoulder Bag,40,15/07/2026,true,15/07/2026
+SOC0057,Nuria Serrano,+44 7700 900470,Valencia,Instagram,Everyday Crochet Bag,100,28/10/2024,,
+SOC0058,Eva Serrano,+44 7700 900471,Sevilla,Instagram,Premium Crochet Bag,100,30/10/2026,,
+SOC0059,Sara Serrano,+44 7700 900472,Bilbao,WhatsApp,Premium Crochet Bag,100,28/10/2026,true,28/10/2026
+SOC0060,Lola Serrano,+44 7700 900473,Málaga,Instagram,Summer Tote Bag,40,29/11/2025,,
+SOC0061,Irene Serrano,+44 7700 900474,Madrid,WhatsApp,Premium Crochet Bag,65,03/11/2025,true,03/11/2025
+SOC0062,Alicia Serrano,+44 7700 900475,Barcelona,WhatsApp,Summer Tote Bag,80,28/10/2024,true,28/10/2024
+SOC0063,Teresa Serrano,+44 7700 900476,Valencia,Instagram,Premium Crochet Bag,120,27/03/2025,true,27/03/2025
+SOC0064,Rocío Serrano,+44 7700 900477,Sevilla,WhatsApp,Mini Crochet Bag,100,16/10/2024,,
+SOC0065,Natalia Serrano,+44 7700 900478,Bilbao,Instagram,Boho Shoulder Bag,80,16/12/2025,true,16/12/2025
+SOC0066,Vera Serrano,+44 7700 900479,Málaga,Instagram,Boho Shoulder Bag,50,20/05/2026,false,20/05/2026
+SOC0067,Olivia Serrano,+44 7700 900480,Madrid,Instagram,Everyday Crochet Bag,40,25/05/2025,,
+SOC0068,María Iglesias,+44 7700 900481,Barcelona,WhatsApp,Summer Tote Bag,40,29/11/2025,true,29/11/2025
+SOC0069,Lucía Iglesias,+44 7700 900482,Valencia,Instagram,Everyday Crochet Bag,65,07/09/2024,true,07/09/2024
+SOC0070,Sofía Iglesias,+44 7700 900483,Sevilla,WhatsApp,Everyday Crochet Bag,80,26/09/2024,true,26/09/2024
+SOC0071,Elena Iglesias,+44 7700 900484,Bilbao,WhatsApp,Everyday Crochet Bag,40,10/02/2024,true,10/02/2024
+SOC0072,Paula Iglesias,+44 7700 900485,Málaga,WhatsApp,Mini Crochet Bag,100,29/06/2026,true,29/06/2026
+SOC0073,Ana Iglesias,+44 7700 900486,Madrid,Instagram,Premium Crochet Bag,120,01/02/2025,,
+SOC0074,Clara Iglesias,+44 7700 900487,Barcelona,WhatsApp,Summer Tote Bag,100,21/08/2025,,
+SOC0075,Julia Iglesias,+44 7700 900488,Valencia,Instagram,Boho Shoulder Bag,100,14/10/2024,true,14/10/2024
+SOC0076,Inés Iglesias,+44 7700 900489,Sevilla,WhatsApp,Summer Tote Bag,50,16/06/2026,true,16/06/2026
+SOC0077,Alba Iglesias,+44 7700 900490,Bilbao,WhatsApp,Boho Shoulder Bag,65,25/09/2024,true,25/09/2024
+SOC0078,Carmen Iglesias,+44 7700 900491,Málaga,WhatsApp,Mini Crochet Bag,65,10/03/2025,true,10/03/2025
+SOC0079,Laura Iglesias,+44 7700 900492,Madrid,Instagram,Summer Tote Bag,80,06/06/2026,true,06/06/2026
+SOC0080,Marta Iglesias,+44 7700 900493,Barcelona,Instagram,Boho Shoulder Bag,40,04/05/2026,,
+SOC0081,Nuria Iglesias,+44 7700 900494,Valencia,WhatsApp,Summer Tote Bag,40,05/02/2025,true,05/02/2025
+SOC0082,Eva Iglesias,+44 7700 900495,Sevilla,Instagram,Summer Tote Bag,100,11/06/2026,,
+SOC0083,Sara Iglesias,+44 7700 900496,Bilbao,Instagram,Premium Crochet Bag,65,19/12/2025,,
+SOC0084,Lola Iglesias,+44 7700 900497,Málaga,Instagram,Summer Tote Bag,50,06/02/2026,,
+SOC0085,Irene Iglesias,+44 7700 900498,Madrid,WhatsApp,Boho Shoulder Bag,40,28/03/2025,,
+SOC0086,Alicia Iglesias,+44 7700 900499,Barcelona,Instagram,Summer Tote Bag,80,20/02/2024,true,20/02/2024
+SOC0087,Teresa Iglesias,+44 7700 900500,Valencia,WhatsApp,Mini Crochet Bag,65,18/11/2026,false,18/11/2026
+SOC0088,Rocío Iglesias,+44 7700 900501,Sevilla,WhatsApp,Premium Crochet Bag,80,13/06/2024,false,13/06/2024
+SOC0089,Natalia Iglesias,+44 7700 900502,Bilbao,Instagram,Premium Crochet Bag,80,13/02/2025,false,13/02/2025
+SOC0090,Vera Iglesias,+44 7700 900503,Málaga,WhatsApp,Summer Tote Bag,120,16/02/2025,,
+SOC0091,Olivia Iglesias,+44 7700 900504,Madrid,WhatsApp,Boho Shoulder Bag,65,02/02/2025,true,02/02/2025
+SOC0092,María Flores,+44 7700 900505,Barcelona,Instagram,Boho Shoulder Bag,120,18/10/2025,true,18/10/2025
+SOC0093,Lucía Flores,+44 7700 900506,Valencia,WhatsApp,Premium Crochet Bag,65,28/09/2025,,
+SOC0094,Sofía Flores,+44 7700 900507,Sevilla,WhatsApp,Mini Crochet Bag,50,19/02/2026,,
+SOC0095,Elena Flores,+44 7700 900508,Bilbao,WhatsApp,Summer Tote Bag,40,18/07/2024,true,18/07/2024
+SOC0096,Paula Flores,+44 7700 900509,Málaga,WhatsApp,Boho Shoulder Bag,100,02/09/2024,,
+SOC0097,Ana Flores,+44 7700 900510,Madrid,Instagram,Mini Crochet Bag,120,22/04/2026,true,22/04/2026
+SOC0098,Clara Flores,+44 7700 900511,Barcelona,WhatsApp,Summer Tote Bag,80,04/09/2024,true,04/09/2024
+SOC0099,Julia Flores,+44 7700 900512,Valencia,Instagram,Mini Crochet Bag,100,20/06/2025,true,20/06/2025
+SOC0100,Inés Flores,+44 7700 900513,Sevilla,WhatsApp,Premium Crochet Bag,80,02/06/2024,true,02/06/2024
+SOC0101,Alba Flores,+44 7700 900514,Bilbao,Instagram,Boho Shoulder Bag,80,25/12/2024,true,25/12/2024
+SOC0102,Carmen Flores,+44 7700 900515,Málaga,Instagram,Mini Crochet Bag,120,09/06/2026,,
+SOC0103,Laura Flores,+44 7700 900516,Madrid,WhatsApp,Everyday Crochet Bag,50,29/12/2024,false,29/12/2024
+SOC0104,Marta Flores,+44 7700 900517,Barcelona,Instagram,Premium Crochet Bag,80,31/03/2024,false,31/03/2024
+SOC0105,Nuria Flores,+44 7700 900518,Valencia,Instagram,Boho Shoulder Bag,120,27/03/2025,true,27/03/2025
+SOC0106,Eva Flores,+44 7700 900519,Sevilla,Instagram,Mini Crochet Bag,120,22/04/2026,false,22/04/2026
+SOC0107,Sara Flores,+44 7700 900520,Bilbao,WhatsApp,Everyday Crochet Bag,100,08/01/2026,true,08/01/2026
+SOC0108,Lola Flores,+44 7700 900521,Málaga,Instagram,Boho Shoulder Bag,50,24/08/2024,true,24/08/2024
+SOC0109,Irene Flores,+44 7700 900522,Madrid,WhatsApp,Boho Shoulder Bag,100,23/10/2025,true,23/10/2025
+SOC0110,Alicia Flores,+44 7700 900523,Barcelona,Instagram,Boho Shoulder Bag,65,18/09/2025,true,18/09/2025
+SOC0111,Teresa Flores,+44 7700 900524,Valencia,Instagram,Mini Crochet Bag,65,28/11/2023,true,28/11/2023
+SOC0112,Rocío Flores,+44 7700 900525,Sevilla,WhatsApp,Summer Tote Bag,120,12/04/2026,,
+SOC0113,Natalia Flores,+44 7700 900526,Bilbao,WhatsApp,Boho Shoulder Bag,100,27/09/2024,false,27/09/2024
+SOC0114,Vera Flores,+44 7700 900527,Málaga,Instagram,Mini Crochet Bag,120,08/05/2024,false,08/05/2024
+SOC0115,Olivia Flores,+44 7700 900528,Madrid,WhatsApp,Summer Tote Bag,40,02/03/2026,true,02/03/2026
+SOC0116,María Reyes,+44 7700 900529,Barcelona,WhatsApp,Everyday Crochet Bag,120,22/11/2025,true,22/11/2025
+SOC0117,Lucía Reyes,+44 7700 900530,Valencia,Instagram,Everyday Crochet Bag,100,28/07/2024,,
+SOC0118,Sofía Reyes,+44 7700 900531,Sevilla,Instagram,Boho Shoulder Bag,100,10/03/2024,true,10/03/2024
+SOC0119,Elena Reyes,+44 7700 900532,Bilbao,Instagram,Everyday Crochet Bag,65,17/02/2026,false,17/02/2026
+SOC0120,Paula Reyes,+44 7700 900533,Málaga,Instagram,Boho Shoulder Bag,80,26/11/2024,true,26/11/2024
