@@ -3,6 +3,14 @@
 import { useEffect, useState } from "react";
 import type { Criteria } from "../../lib/segments";
 
+type SavedSegment = {
+  segment_id: number;
+  segment_name: string;
+  description: string;
+  criteria: Criteria;
+  target_channel: string;
+};
+
 const defaultCriteria: Criteria = {
   segment: "reactivation",
   channel: "email",
@@ -18,14 +26,40 @@ export default function SegmentsPage() {
   const [criteria, setCriteria] =
     useState<Criteria>(defaultCriteria);
 
-  const [name, setName] =
-    useState("Reactivation");
-
-  const [count, setCount] =
-    useState<number | null>(null);
-
+  const [name, setName] = useState("Reactivation");
+  const [count, setCount] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+
+  const [savedSegments, setSavedSegments] =
+    useState<SavedSegment[]>([]);
+
+  const [savedError, setSavedError] = useState("");
+
+  async function loadSavedSegments() {
+    try {
+      const response = await fetch("/api/segments", {
+        cache: "no-store",
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || result.status !== "ok") {
+        throw new Error("Unable to load saved segments");
+      }
+
+      setSavedSegments(result.segments);
+      setSavedError("");
+    } catch {
+      setSavedError("Unable to load saved segments.");
+    }
+  }
+
+  useEffect(() => {
+    void loadSavedSegments();
+  }, []);
 
   function update<K extends keyof Criteria>(
     key: K,
@@ -33,25 +67,27 @@ export default function SegmentsPage() {
   ) {
     setLoading(true);
     setCount(null);
+    setMessage("");
+
     setCriteria((previous) => ({
       ...previous,
       [key]: value,
     }));
   }
 
-  function selectSegment(
-    segment: Criteria["segment"]
-  ) {
+  function selectSegment(segment: Criteria["segment"]) {
     setLoading(true);
     setCount(null);
+    setMessage("");
 
-    setCriteria((previous) => ({
-      ...previous,
+    setCriteria({
+      ...defaultCriteria,
       segment,
-      inactiveMonths: 9,
-      minSpend: 0,
-      source: "all",
-    }));
+      channel:
+        segment === "conversion"
+          ? "whatsapp"
+          : "email",
+    });
 
     setName(
       segment === "reactivation"
@@ -107,6 +143,50 @@ export default function SegmentsPage() {
     };
   }, [criteria]);
 
+  async function saveSegment() {
+    if (!name.trim() || loading || count === null) return;
+
+    setSaving(true);
+    setMessage("");
+    setError("");
+
+    try {
+      const response = await fetch("/api/segments", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, criteria }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || result.status !== "ok") {
+        throw new Error("Unable to save segment");
+      }
+
+      setMessage("Segment saved successfully.");
+      await loadSavedSegments();
+    } catch {
+      setError("Unable to save segment.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  function openSegment(segment: SavedSegment) {
+    setName(segment.segment_name);
+    setLoading(true);
+    setCount(null);
+    setCriteria({ ...segment.criteria });
+    setMessage("Saved segment opened. Audience recalculated.");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }
+
   return (
     <div className="mx-auto max-w-7xl">
       <p className="mb-8 text-xs tracking-widest text-[#89735E]">
@@ -126,51 +206,45 @@ export default function SegmentsPage() {
       </p>
 
       <div className="mb-8 grid gap-5 md:grid-cols-2">
-        <button
-          type="button"
-          onClick={() => selectSegment("reactivation")}
-          className={`rounded-xl border p-6 text-left ${
-            criteria.segment === "reactivation"
-              ? "border-[#A18B73] bg-[#F1EBE2]"
-              : "border-[#E5DCD0] bg-white"
-          }`}
-        >
-          <p className="mb-3 text-xs tracking-widest text-[#89735E]">
-            SEGMENT 01
-          </p>
+        {[
+          {
+            key: "reactivation" as const,
+            number: "01",
+            title: "Reactivation",
+            description:
+              "Recover contacts who have not interacted with TORIA recently.",
+          },
+          {
+            key: "conversion" as const,
+            number: "02",
+            title: "Prospect conversion",
+            description:
+              "Encourage interested prospects to make their first purchase.",
+          },
+        ].map((segment) => (
+          <button
+            key={segment.key}
+            type="button"
+            onClick={() => selectSegment(segment.key)}
+            className={`rounded-xl border p-6 text-left ${
+              criteria.segment === segment.key
+                ? "border-[#A18B73] bg-[#F1EBE2]"
+                : "border-[#E5DCD0] bg-white"
+            }`}
+          >
+            <p className="mb-3 text-xs tracking-widest text-[#89735E]">
+              SEGMENT {segment.number}
+            </p>
 
-          <h2 className="font-serif text-2xl">
-            Reactivation
-          </h2>
+            <h2 className="font-serif text-2xl">
+              {segment.title}
+            </h2>
 
-          <p className="mt-3 text-sm text-[#695646]">
-            Recover customers who have not interacted
-            with TORIA recently.
-          </p>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => selectSegment("conversion")}
-          className={`rounded-xl border p-6 text-left ${
-            criteria.segment === "conversion"
-              ? "border-[#A18B73] bg-[#F1EBE2]"
-              : "border-[#E5DCD0] bg-white"
-          }`}
-        >
-          <p className="mb-3 text-xs tracking-widest text-[#89735E]">
-            SEGMENT 02
-          </p>
-
-          <h2 className="font-serif text-2xl">
-            Prospect conversion
-          </h2>
-
-          <p className="mt-3 text-sm text-[#695646]">
-            Encourage interested prospects to make
-            their first purchase.
-          </p>
-        </button>
+            <p className="mt-3 text-sm text-[#695646]">
+              {segment.description}
+            </p>
+          </button>
+        ))}
       </div>
 
       <div className="grid items-start gap-6 lg:grid-cols-3">
@@ -188,6 +262,7 @@ export default function SegmentsPage() {
               Segment name
               <input
                 className={inputStyle}
+                maxLength={100}
                 value={name}
                 onChange={(event) =>
                   setName(event.target.value)
@@ -228,11 +303,11 @@ export default function SegmentsPage() {
                       )
                     }
                   >
-                    <option value={3}>3 months</option>
-                    <option value={6}>6 months</option>
-                    <option value={9}>9 months</option>
-                    <option value={12}>12 months</option>
-                    <option value={24}>24 months</option>
+                    {[3, 6, 9, 12, 24].map((months) => (
+                      <option key={months} value={months}>
+                        {months} months
+                      </option>
+                    ))}
                   </select>
                 </label>
 
@@ -259,6 +334,7 @@ export default function SegmentsPage() {
                 <p className="font-medium">
                   Purchase history
                 </p>
+
                 <p className="mt-2 text-[#695646]">
                   Prospects with no previous purchases.
                 </p>
@@ -275,18 +351,13 @@ export default function SegmentsPage() {
                   update("source", event.target.value)
                 }
               >
-                <option value="all">
-                  All sources
-                </option>
-
+                <option value="all">All sources</option>
                 <option value="source_online_orders">
                   Online store
                 </option>
-
                 <option value="source_popup_sales">
                   Pop-up store
                 </option>
-
                 <option value="source_social_leads">
                   Social media
                 </option>
@@ -339,11 +410,24 @@ export default function SegmentsPage() {
             </p>
           )}
 
+          {message && (
+            <p role="status" className="rounded-lg bg-[#E3EDE3] p-4 text-sm text-[#35643A]">
+              {message}
+            </p>
+          )}
+
           <button
-            disabled
-            className="w-full cursor-not-allowed rounded-lg bg-[#A18B73] px-5 py-4 text-sm text-white opacity-60"
+            type="button"
+            onClick={saveSegment}
+            disabled={
+              saving ||
+              loading ||
+              count === null ||
+              !name.trim()
+            }
+            className="w-full rounded-lg bg-[#3C3028] px-5 py-4 text-sm text-white disabled:opacity-50"
           >
-            Save segment
+            {saving ? "Saving..." : "Save segment"}
           </button>
 
           <button
@@ -354,11 +438,68 @@ export default function SegmentsPage() {
           </button>
 
           <p className="text-xs text-[#89735E]">
-            Saving and CSV export will be enabled
-            in the next implementation step.
+            Segment definitions are stored in Supabase.
+            CSV export will be enabled next.
           </p>
         </section>
       </div>
+
+      <section className="mt-8 rounded-xl border border-[#E5DCD0] bg-white p-8">
+        <h2 className="font-serif text-2xl">
+          Saved segments
+        </h2>
+
+        <p className="mb-6 mt-2 text-sm text-[#89735E]">
+          Open a saved definition to recalculate its audience.
+        </p>
+
+        {savedError && (
+          <p className="text-sm text-red-700">
+            {savedError}
+          </p>
+        )}
+
+        {!savedSegments.length && !savedError && (
+          <p className="rounded-lg bg-[#F8F5EF] p-5 text-sm text-[#89735E]">
+            No saved segments yet.
+          </p>
+        )}
+
+        <div className="space-y-4">
+          {savedSegments.map((segment) => (
+            <div
+              key={segment.segment_id}
+              className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#E5DCD0] p-5"
+            >
+              <div>
+                <h3 className="font-serif text-xl">
+                  {segment.segment_name}
+                </h3>
+
+                <p className="mt-2 text-xs text-[#89735E]">
+                  {segment.description}
+                </p>
+
+                <p className="mt-2 text-xs capitalize text-[#695646]">
+                  Channel: {segment.target_channel}
+                  {" · "}
+                  {segment.criteria.segment === "reactivation"
+                    ? `${segment.criteria.inactiveMonths} months inactive`
+                    : "No previous purchases"}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => openSegment(segment)}
+                className="rounded-lg bg-[#F1EBE2] px-5 py-3 text-sm"
+              >
+                Open →
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <div className="mt-8 rounded-xl border border-[#E5DCD0] bg-white p-6">
         <h2 className="font-serif text-xl">
@@ -367,9 +508,9 @@ export default function SegmentsPage() {
 
         <p className="mt-3 text-sm leading-relaxed text-[#695646]">
           A segment is a dynamic definition, not a static
-          list of customers. Its audience changes as new
-          interactions, purchases and consent records
-          enter the CRM.
+          list of customers. Its audience is recalculated
+          using the latest interactions and consent
+          information stored in the CRM.
         </p>
       </div>
 
