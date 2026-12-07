@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import { resolveIdentities } from "../../../lib/identity-resolution";
 
-export const dynamic = "force-dynamic";
-
 export async function GET() {
   try {
     const result = await resolveIdentities();
