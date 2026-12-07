@@ -1,0 +1,33 @@
+name: Normalisation Tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compile TypeScript tests
+        run: |
+          npx tsc lib/normalisation.ts lib/normalisation.test.ts --outDir .test-build --module commonjs --target ES2022 --esModuleInterop --skipLibCheck
+          echo '{"type":"commonjs"}' > .test-build/package.json
+
+      - name: Run normalisation tests
+        run: node --test .test-build/normalisation.test.js
